@@ -41,25 +41,30 @@
       ...
     }:
     let
-      lib = inputs.nixpkgs.lib;
-      util = import ./util.nix (inputs // { inherit lib; });
       configurationNames = [
         "sophie-desktop"
         "sophie-raspberrypi"
       ];
       username = "sophie";
       userDescription = "Sophie";
+      lib = inputs.nixpkgs.lib;
+      args = {
+        inherit inputs;
+        inherit util;
+        inherit username;
+        inherit userDescription;
+      };
+      args' = args // {
+        inherit lib;
+      };
+      util = import ./util.nix args';
     in
     {
-      inherit util; # debugging
+      inherit args; # debugging
       nixosConfigurations = lib.attrsets.genAttrs configurationNames (
         configurationName:
         (nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit util;
-            inherit inputs;
-            inherit username;
-          };
+          specialArgs = args;
           modules = [
             ./system/profiles/${configurationName}/configuration.nix
             home-manager.nixosModules.home-manager
@@ -67,10 +72,7 @@
               networking.hostName = configurationName;
               home-manager = {
                 backupFileExtension = "hm.backup";
-                extraSpecialArgs = {
-                  inherit util;
-                  inherit inputs;
-                };
+                extraSpecialArgs = args;
                 users.${username} = ./user/profiles/${configurationName}/configuration.nix;
               };
               users.users.${username} = {
