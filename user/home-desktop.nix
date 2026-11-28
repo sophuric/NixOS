@@ -10,9 +10,10 @@ args@{
 {
   imports = [
     ./home-headless.nix
+    ./mime.nix
+    ./modules/niri/niri.nix
     ./modules/kitty.nix
     ./modules/waybar.nix
-    ./mime.nix
     ./modules/screenshot-scripts.nix
     ./modules/lock.nix
     ./modules/emoji-picker.nix
@@ -56,7 +57,6 @@ args@{
         fira-code
         nerd-fonts.fira-code
         # desktop tools
-        niri
         xwayland-satellite
         egl-wayland
         glfw
@@ -121,10 +121,6 @@ args@{
       xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
     ];
-    config.niri = {
-      "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
-      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
-    };
   };
 
   gtk = {
@@ -198,10 +194,6 @@ args@{
         };
       };
     };
-  };
-
-  xdg.configFile = {
-    niri.source = ./niri;
   };
 
   services = {
