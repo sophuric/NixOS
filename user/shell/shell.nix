@@ -24,6 +24,8 @@
   programs = {
     rclone.enable = true;
 
+    nix-your-shell.enable = true;
+
     yt-dlp = {
       enable = true;
       settings = {
