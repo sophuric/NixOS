@@ -1,0 +1,48 @@
+{
+  pkgs,
+  inputs,
+  ...
+}:
+{
+  home.packages = with pkgs; [
+    # command line tools
+    file
+    zip
+    unzip
+    less
+    killall
+    pv
+    rsync
+    libarchive
+    nodejs
+    wl-clipboard
+    android-tools
+    scrcpy
+    usbutils
+    qpdf
+    gdb
+    valgrind
+    bc
+    xxd
+    ffmpeg
+    whois
+    bind
+    nethogs
+    inputs.ferium-nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.ferium
+    packwiz
+    http-server
+    parallel
+    gnumake
+    meson
+    ninja
+    cmake
+    gcc
+    pkg-config
+    bison
+    python3
+    autoconf
+    m4
+    net-tools
+    inputs.timer.packages.${pkgs.stdenv.hostPlatform.system}.timer
+  ];
+}
