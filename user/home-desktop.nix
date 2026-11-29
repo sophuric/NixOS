@@ -49,7 +49,7 @@ args@{
       with pkgs;
       [
         # fonts
-        (import ./cartograph-cf.nix args)
+        (import ./util/cartograph-cf.nix args)
         liberation_ttf
         ubuntu-sans
         twitter-color-emoji

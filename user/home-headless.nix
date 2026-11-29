@@ -10,7 +10,7 @@
   imports = [
     inputs.nur.modules.homeManager.default
     inputs.catppuccin.homeModules.catppuccin
-    ./neovim/neovim.nix
+    ./modules/neovim/neovim.nix
     ./shell.nix
   ];
 
