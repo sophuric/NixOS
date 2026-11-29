@@ -107,6 +107,18 @@ rec {
   filterIndices = predicate: list: filter (x: predicate x.index x.value) (listIndices list);
   mapIndices = mapFunc: list: map (x: mapFunc x.index x.value) (listIndices list);
 
+  groupEvery =
+    n: list:
+    if n <= 0 then
+      throw "in groupEvery, n (${toString n}) must be greater than 0"
+    else if lib.mod (length list) n != 0 then
+      throw "in groupEvery, the list length (${toString (length list)}) is not divisible by n (${toString n})"
+    else
+      (genList (majorIndex: lib.sublist (majorIndex * n) n list) (length list / n));
+  mapEvery =
+    mapFunc: n: list:
+    map mapFunc (groupEvery n list);
+
   # recursively flatten using the mapFunc
   flatMap = mapFunc: list: map (x: if isList x then mapFunc (flatMap mapFunc x) else x) list;
   flatMapRoot = mapFunc: list: mapFunc (flatMap mapFunc list);
