@@ -97,4 +97,19 @@ rec {
       l,
     }:
     "hsl(${toString h}deg, ${toString (s * 100)}%, ${toString (l * 100)}%)";
+
+  listIndices =
+    list:
+    genList (index: {
+      inherit index;
+      value = elemAt list index;
+    }) (length list);
+  filterIndices = predicate: list: filter (x: predicate x.index x.value) (listIndices list);
+  mapIndices = mapFunc: list: map (x: mapFunc x.index x.value) (listIndices list);
+
+  # recursively flatten using the mapFunc
+  flatMap = mapFunc: list: map (x: if isList x then mapFunc (flatMap mapFunc x) else x) list;
+  flatMapRoot = mapFunc: list: mapFunc (flatMap mapFunc list);
+
+  unreachable = throw "unreachable";
 }

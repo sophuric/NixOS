@@ -9,6 +9,7 @@
   imports = [
     ./aliases.nix
     ./programs.nix
+    ./starship.nix
   ];
 
   catppuccin = (
