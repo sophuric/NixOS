@@ -41,6 +41,7 @@
     };
 
     manual.html.enable = true;
+    manual.json.enable = true;
     manual.manpages.enable = true;
     home.preferXdgDirectories = true;
 
