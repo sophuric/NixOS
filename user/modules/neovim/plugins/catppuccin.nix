@@ -2,12 +2,13 @@
 {
   config,
   util,
+  style,
   ...
 }:
 {
   programs.nixvim.colorschemes.catppuccin =
     let
-      palette = util.getPalette config;
+      palette = style.getPalette config;
     in
     {
       enable = true;

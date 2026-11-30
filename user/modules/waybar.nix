@@ -2,6 +2,7 @@
 {
   pkgs,
   util,
+  style,
   config,
   ...
 }:
@@ -13,7 +14,7 @@
   };
   programs.waybar =
     let
-      palette = util.getPalette config;
+      palette = style.getPalette config;
     in
     {
       enable = true;

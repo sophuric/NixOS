@@ -2,6 +2,7 @@
 {
   config,
   util,
+  style,
   pkgs,
   lib,
   ...
@@ -11,7 +12,7 @@
 
   programs.swaylock =
     let
-      palette = util.getPalette config;
+      palette = style.getPalette config;
     in
     {
       enable = true;

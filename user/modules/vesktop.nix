@@ -2,6 +2,7 @@
 {
   config,
   util,
+  style,
   lib,
   ...
 }:
@@ -11,7 +12,7 @@
     enable = true;
     settings =
       let
-        palette = util.getPalette config;
+        palette = style.getPalette config;
       in
       {
         discordBranch = "stable";

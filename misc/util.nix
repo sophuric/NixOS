@@ -1,18 +1,31 @@
 # vim: fixeol eol expandtab tabstop=2 shiftwidth=2
 
-with builtins;
 { lib, ... }:
 let
-  traceAll = foldl' (_: x: trace x null) null;
-  mergeLists = foldl' (acc: cur: acc ++ cur) [ ];
+  inherit (lib)
+    concatLists
+    zipAttrsWith
+    isAttrs
+    isList
+    length
+    stringLength
+    seq
+    trace
+    replaceStrings
+    elemAt
+    genList
+    filter
+    concatStrings
+    ;
+  traceAll = builtins.foldl' (_: x: builtins.trace x null) null;
   mergeCustom =
     selfMergeFunc: other: x:
     if length x == 1 then
-      head x
-    else if length x > 1 && all isAttrs x then
+      lib.head x
+    else if length x > 1 && lib.all isAttrs x then
       zipAttrsWith (name: selfMergeFunc) x
-    else if length x > 1 && all isList x then
-      mergeLists x
+    else if length x > 1 && lib.all isList x then
+      concatLists x
     else
       other x (
         # Doesn't match other conditions, fail
@@ -26,33 +39,33 @@ rec {
   # Recursively merge attrset or list
   # This is because {a.b=2;}//{a.c=3;} will produce {a={c=3;};} because // doesn't recursively merge an attrset
   merge = mergeCustom merge (x: fail: fail);
-  mergeFirst = mergeCustom mergeFirst (x: fail: if length x > 0 then head x else fail);
-  mergeLast = mergeCustom mergeLast (x: fail: if length x > 0 then last x else fail);
-  inherit mergeLists;
+  mergeFirst = mergeCustom mergeFirst (x: fail: if length x > 0 then lib.head x else fail);
+  mergeLast = mergeCustom mergeLast (x: fail: if length x > 0 then lib.last x else fail);
 
   allSystems = lib.systems.flakeExposed;
-  ensureList = x: if builtins.isList x then x else [ x ];
+
+  ensureList = x: if isList x then x else [ x ];
+
   trimNewlines = x: (replaceStrings [ "\n" "\r" ] [ "" "" ] x);
-  last = x: (elemAt x (length x - 1));
-  startsWith =
-    string: substring: ((builtins.substring 0 (stringLength substring) string) == substring);
+
+  startsWith = string: substring: ((lib.substring 0 (stringLength substring) string) == substring);
   endsWith =
     string: substring:
     (
       if stringLength string >= stringLength substring then
         (
-          (builtins.substring (
-            (stringLength string) - (stringLength substring)
-          ) (stringLength substring) string) == substring
+          (lib.substring ((stringLength string) - (stringLength substring)) (stringLength substring) string)
+          == substring
         )
       else
         false
     );
+
   replacePrefix =
     string: substring: newSubstring:
     (
       if startsWith string substring then
-        newSubstring + (builtins.substring (stringLength substring) (stringLength string) string)
+        newSubstring + (lib.substring (stringLength substring) (stringLength string) string)
       else
         string
     );
@@ -60,29 +73,23 @@ rec {
     string: substring: newSubstring:
     (
       if endsWith string substring then
-        (builtins.substring 0 ((stringLength string) - stringLength substring) string) + newSubstring
+        (lib.substring 0 ((stringLength string) - stringLength substring) string) + newSubstring
       else
         string
     );
+
   indexesOf =
     string: substring:
-    (map (x: substring == builtins.substring x (stringLength substring) string) (
+    (map (x: substring == lib.substring x (stringLength substring) string) (
       lib.lists.range 0 (stringLength string - stringLength substring)
     ));
   firstIndexOf =
     string: substring: (lib.lists.findFirstIndex (x: x) null (indexesOf string substring));
-  listEquals = list1: list2: (sort lessThan list1) == (sort lessThan list2);
+
+  sortedListEquals = list1: list2: (lib.sort lib.lessThan list1) == (lib.sort lib.lessThan list2);
+
   escapeCss = x: ''"${lib.strings.escape [ ''"'' "\n" ] x}"'';
-  # https://github.com/catppuccin/nix/blob/06f0ea19/modules/home-manager/fzf.nix#L8
-  getPalette =
-    config:
-    let
-      colors = (
-        (lib.importJSON "${config.catppuccin.sources.palette}/palette.json")
-        .${config.catppuccin.flavor}.colors
-      );
-    in
-    colors // { accent = colors.${config.catppuccin.accent}; };
+
   toRGB =
     {
       r,
@@ -122,6 +129,9 @@ rec {
   # recursively flatten using the mapFunc
   flatMap = mapFunc: list: map (x: if isList x then mapFunc (flatMap mapFunc x) else x) list;
   flatMapRoot = mapFunc: list: mapFunc (flatMap mapFunc list);
+
+  repeatString = times: string: concatStrings (genList (x: string) times);
+  repeatSpaces = times: repeatString times " ";
 
   unreachable = throw "unreachable";
 }

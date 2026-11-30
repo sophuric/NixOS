@@ -50,14 +50,14 @@
       lib = inputs.nixpkgs.lib;
       args = {
         inherit inputs;
-        inherit util;
+        util = import ./misc/util.nix args';
+        style = import ./misc/style.nix args';
         inherit username;
         inherit userDescription;
       };
       args' = args // {
         inherit lib;
       };
-      util = import ./util.nix args';
     in
     {
       inherit args; # debugging

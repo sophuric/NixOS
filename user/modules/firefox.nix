@@ -1,6 +1,7 @@
 # vim: fixeol eol expandtab tabstop=2 shiftwidth=2
 args@{
   util,
+  style,
   config,
   pkgs,
   lib,
@@ -8,201 +9,198 @@ args@{
 }:
 let
   addons = pkgs.nur.repos.rycee.firefox-addons;
-  extensions =
-    let
-      palette = util.getPalette config;
-    in
-    {
-      clearurls = {
-        permissions = [
-          "<all_urls>"
-          "contextMenus"
-          "downloads"
-          "storage"
-          "tabs"
-          "unlimitedStorage"
-          "webNavigation"
-          "webRequest"
-          "webRequestBlocking"
-          "*://*.yandex.ru/*"
-          "*://*.yandex.com/*"
-          "*://*.ya.ru/*"
-        ]
-        ++ (builtins.map (x: "*://*.${x}/*") (import ../util/google-domains.nix));
-        # private_browsing = true; # TODO
-        settings = {
-          badgedStatus = true;
-          globalStatus = true;
-          badged_color = palette.accent.hex;
-          hashURL = "https://rules2.clearurls.xyz/rules.minify.hash";
-          ruleURL = "https://rules2.clearurls.xyz/data.minify.json";
-          contextMenuEnabled = true;
-          historyListenerEnabled = true;
-          localHostsSkipping = true;
-          referralMarketing = false;
-          domainBlocking = true;
-          pingBlocking = true;
-          eTagFiltering = false;
-          types = "font,image,imageset,main_frame,media,object,object_subrequest,other,script,stylesheet,sub_frame,websocket,xml_dtd,xmlhttprequest,xslt";
-        };
-        force = true;
+  palette = style.getPalette config;
+  extensions = {
+    clearurls = {
+      permissions = [
+        "<all_urls>"
+        "contextMenus"
+        "downloads"
+        "storage"
+        "tabs"
+        "unlimitedStorage"
+        "webNavigation"
+        "webRequest"
+        "webRequestBlocking"
+        "*://*.yandex.ru/*"
+        "*://*.yandex.com/*"
+        "*://*.ya.ru/*"
+      ]
+      ++ (map (x: "*://*.${x}/*") (import ../util/google-domains.nix));
+      # private_browsing = true; # TODO
+      settings = {
+        badgedStatus = true;
+        globalStatus = true;
+        badged_color = palette.accent.hex;
+        hashURL = "https://rules2.clearurls.xyz/rules.minify.hash";
+        ruleURL = "https://rules2.clearurls.xyz/data.minify.json";
+        contextMenuEnabled = true;
+        historyListenerEnabled = true;
+        localHostsSkipping = true;
+        referralMarketing = false;
+        domainBlocking = true;
+        pingBlocking = true;
+        eTagFiltering = false;
+        types = "font,image,imageset,main_frame,media,object,object_subrequest,other,script,stylesheet,sub_frame,websocket,xml_dtd,xmlhttprequest,xslt";
       };
-      keepassxc-browser = {
-        permissions = [
-          "<all_urls>"
-          "activeTab"
-          "clipboardWrite"
-          "contextMenus"
-          "cookies"
-          "nativeMessaging"
-          "notifications"
-          "storage"
-          "tabs"
-          "webNavigation"
-          "webRequest"
-          "webRequestBlocking"
-          "https://*/*"
-          "http://*/*"
-          "https://api.github.com/"
-        ];
-      };
-      noscript = {
-        permissions = [
-          "<all_urls>"
-          "contextMenus"
-          "dns"
-          "scripting"
-          "storage"
-          "tabs"
-          "unlimitedStorage"
-          "webNavigation"
-          "webRequest"
-          "webRequestBlocking"
-          "webRequestFilterResponse"
-          "webRequestFilterResponse.serviceWorkerScript"
-        ];
-        # private_browsing = true; # TODO
-      };
-      sponsorblock = {
-        permissions = [
-          "scripting"
-          "storage"
-          "unlimitedStorage"
-          "https://sponsor.ajay.app/*"
-          "https://*.youtube.com/*"
-          "https://www.youtube-nocookie.com/embed/*"
-        ];
-      };
-      stylus = {
-        permissions = [
-          "<all_urls>"
-          "alarms"
-          "contextMenus"
-          "storage"
-          "tabs"
-          "unlimitedStorage"
-          "webNavigation"
-          "webRequest"
-          "webRequestBlocking"
-          "https://userstyles.org/*"
-        ];
-      };
-      ublock-origin = {
-        permissions = [
-          "<all_urls>"
-          "alarms"
-          "dns"
-          "file://*/*"
-          "http://*/*"
-          "https://*/*"
-          "https://easylist.to/*"
-          "https://*.fanboy.co.nz/*"
-          "https://filterlists.com/*"
-          "https://forums.lanik.us/*"
-          "https://github.com/*"
-          "https://*.github.io/*"
-          "https://github.com/uBlockOrigin/*"
-          "https://ublockorigin.github.io/*"
-          "https://*.reddit.com/r/uBlockOrigin/*"
-          "menus"
-          "privacy"
-          "storage"
-          "tabs"
-          "unlimitedStorage"
-          "webNavigation"
-          "webRequest"
-          "webRequestBlocking"
-          "publicSuffix"
-        ];
-        settings = {
-          userSettings = {
-            uiAccentCustom = true;
-            uiAccentCustom0 = "#f5c2e7";
-          };
-          selectedFilterLists = [
-            "user-filters"
-            "ublock-filters"
-            "ublock-badware"
-            "ublock-privacy"
-            "ublock-unbreak"
-            "ublock-quick-fixes"
-            "easylist"
-            "easyprivacy"
-            "urlhaus-1"
-            "plowe-0"
-            "fanboy-cookiemonster"
-            "ublock-cookies-easylist"
-            "adguard-cookies"
-            "ublock-cookies-adguard"
-            "fanboy-social"
-            "adguard-social"
-            "fanboy-thirdparty_social"
-            "fanboy-ai-suggestions"
-            "easylist-chat"
-            "easylist-newsletters"
-            "easylist-notifications"
-            "easylist-annoyances"
-            "adguard-mobile-app-banners"
-            "adguard-other-annoyances"
-            "adguard-popup-overlays"
-            "adguard-widgets"
-            "ublock-annoyances"
-          ];
-        };
-        # private_browsing = true; # TODO
-      };
-      violentmonkey = {
-        permissions = [
-          "<all_urls>"
-          "clipboardWrite"
-          "contextMenus"
-          "cookies"
-          "notifications"
-          "storage"
-          "tabs"
-          "unlimitedStorage"
-          "webRequest"
-          "webRequestBlocking"
-        ];
-      };
-      blocktube = {
-        permissions = [
-          "storage"
-          "unlimitedStorage"
-          "https://www.youtube.com/*"
-          "https://m.youtube.com/*"
-        ];
-      };
-      return-youtube-dislikes = {
-        permissions = [
-          "identity"
-          "activeTab"
-          "*://*.youtube.com/*"
-          "storage"
-          "*://returnyoutubedislikeapi.com/*"
-        ];
-      };
+      force = true;
     };
+    keepassxc-browser = {
+      permissions = [
+        "<all_urls>"
+        "activeTab"
+        "clipboardWrite"
+        "contextMenus"
+        "cookies"
+        "nativeMessaging"
+        "notifications"
+        "storage"
+        "tabs"
+        "webNavigation"
+        "webRequest"
+        "webRequestBlocking"
+        "https://*/*"
+        "http://*/*"
+        "https://api.github.com/"
+      ];
+    };
+    noscript = {
+      permissions = [
+        "<all_urls>"
+        "contextMenus"
+        "dns"
+        "scripting"
+        "storage"
+        "tabs"
+        "unlimitedStorage"
+        "webNavigation"
+        "webRequest"
+        "webRequestBlocking"
+        "webRequestFilterResponse"
+        "webRequestFilterResponse.serviceWorkerScript"
+      ];
+      # private_browsing = true; # TODO
+    };
+    sponsorblock = {
+      permissions = [
+        "scripting"
+        "storage"
+        "unlimitedStorage"
+        "https://sponsor.ajay.app/*"
+        "https://*.youtube.com/*"
+        "https://www.youtube-nocookie.com/embed/*"
+      ];
+    };
+    stylus = {
+      permissions = [
+        "<all_urls>"
+        "alarms"
+        "contextMenus"
+        "storage"
+        "tabs"
+        "unlimitedStorage"
+        "webNavigation"
+        "webRequest"
+        "webRequestBlocking"
+        "https://userstyles.org/*"
+      ];
+    };
+    ublock-origin = {
+      permissions = [
+        "<all_urls>"
+        "alarms"
+        "dns"
+        "file://*/*"
+        "http://*/*"
+        "https://*/*"
+        "https://easylist.to/*"
+        "https://*.fanboy.co.nz/*"
+        "https://filterlists.com/*"
+        "https://forums.lanik.us/*"
+        "https://github.com/*"
+        "https://*.github.io/*"
+        "https://github.com/uBlockOrigin/*"
+        "https://ublockorigin.github.io/*"
+        "https://*.reddit.com/r/uBlockOrigin/*"
+        "menus"
+        "privacy"
+        "storage"
+        "tabs"
+        "unlimitedStorage"
+        "webNavigation"
+        "webRequest"
+        "webRequestBlocking"
+        "publicSuffix"
+      ];
+      settings = {
+        userSettings = {
+          uiAccentCustom = true;
+          uiAccentCustom0 = "#f5c2e7";
+        };
+        selectedFilterLists = [
+          "user-filters"
+          "ublock-filters"
+          "ublock-badware"
+          "ublock-privacy"
+          "ublock-unbreak"
+          "ublock-quick-fixes"
+          "easylist"
+          "easyprivacy"
+          "urlhaus-1"
+          "plowe-0"
+          "fanboy-cookiemonster"
+          "ublock-cookies-easylist"
+          "adguard-cookies"
+          "ublock-cookies-adguard"
+          "fanboy-social"
+          "adguard-social"
+          "fanboy-thirdparty_social"
+          "fanboy-ai-suggestions"
+          "easylist-chat"
+          "easylist-newsletters"
+          "easylist-notifications"
+          "easylist-annoyances"
+          "adguard-mobile-app-banners"
+          "adguard-other-annoyances"
+          "adguard-popup-overlays"
+          "adguard-widgets"
+          "ublock-annoyances"
+        ];
+      };
+      # private_browsing = true; # TODO
+    };
+    violentmonkey = {
+      permissions = [
+        "<all_urls>"
+        "clipboardWrite"
+        "contextMenus"
+        "cookies"
+        "notifications"
+        "storage"
+        "tabs"
+        "unlimitedStorage"
+        "webRequest"
+        "webRequestBlocking"
+      ];
+    };
+    blocktube = {
+      permissions = [
+        "storage"
+        "unlimitedStorage"
+        "https://www.youtube.com/*"
+        "https://m.youtube.com/*"
+      ];
+    };
+    return-youtube-dislikes = {
+      permissions = [
+        "identity"
+        "activeTab"
+        "*://*.youtube.com/*"
+        "storage"
+        "*://returnyoutubedislikeapi.com/*"
+      ];
+    };
+  };
 in
 {
   catppuccin.firefox.enable = true;
@@ -506,7 +504,7 @@ in
                 urls = [
                   {
                     template =
-                      with builtins.mapAttrs (name: value: util.replacePrefix value.hex "#" "") (util.getPalette config);
+                      with builtins.mapAttrs (name: value: util.replacePrefix value.hex "#" "") palette;
                       # See https://duckduckgo.com/duckduckgo-help-pages/settings/params
                       "https://noai.duckduckgo.com/?kae=d&kau=-1&kaj=m&kav=1&k1=-1&kay=b&kak=-1&kaq=-1&kap=-1&kao=-1&kax=-1&kw=s&k7=${base}&kj=${mantle}&k9=${accent}&kaa=${mauve}&k21=${mantle}&kbg=-1&kbe=0&k5=2&k8=cdd6f4&kx=bac2de&kpsb=-1&ka=sans-serif&kt=sans-serif&km=l&kbj=1&ks=l&ko=1&q={searchTerms}";
                   }

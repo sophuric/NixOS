@@ -3,6 +3,7 @@
   self,
   config,
   util,
+  style,
   pkgs,
   lib,
   ...
@@ -13,7 +14,7 @@
     enable = true;
     settings =
       let
-        palette = util.getPalette config;
+        palette = style.getPalette config;
       in
       {
         kitty_mod = "ctrl+shift";
