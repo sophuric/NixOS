@@ -23,13 +23,20 @@
         enable_audio_bell = false;
         tab_bar_edge = "top";
         tab_bar_style = "powerline";
+        tab_powerline_style = "angled";
         tab_bar_align = "left";
-        tab_bar_min_tabs = 2;
+        tab_bar_min_tabs = 1;
         active_tab_foreground = palette.crust.hex;
         active_tab_background = palette.accent.hex;
-        active_tab_font_style = "bold";
         inactive_tab_foreground = palette.accent.hex;
         inactive_tab_background = palette.base.hex;
+        cursor = palette.accent.hex;
+        cursor_shape_unfocused = "unchanged";
+        cursor_beam_thickness = 1.5;
+        cursor_trail = 1;
+        cursor_trail_color = palette.accent.hex;
+        tab_bar_background = "none";
+        active_tab_font_style = "bold";
         inactive_tab_font_style = "normal";
         selection_background = palette.accent.hex;
         paste_actions = "quote-urls-at-prompt,confirm,confirm-if-large";
@@ -38,6 +45,23 @@
         remember_window_position = false;
         hide_window_decorations = true;
         background_opacity = 0.85;
+        scrollback_lines = 5000;
+        scrollbar = "always";
+        scrollbar_interactive = "yes";
+        scrollbar_width = 1;
+        scrollbar_hover_width = 2;
+        scrollbar_radius = 1;
+        scrollbar_gap = 0.5;
+        scrollbar_min_handle_height = 3;
+        scrollbar_handle_opacity = 1;
+        scrollbar_track_opacity = 0.8;
+        scrollbar_track_hover_opacity = 0.5;
+        scrollbar_handle_color = palette.accent.hex;
+        scrollbar_track_color = palette.base.hex;
+        scrollback_pager =
+          # https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_pager
+          "nvim --cmd 'set eventignore=FileType' -S ${lib.escapeShellArg ./terminal_pager.lua} +'$' -";
+        progress_bar = "top";
         symbol_map =
           # Nerd Fonts
           # https://sw.kovidgoyal.net/kitty/faq/#kitty-is-not-able-to-use-my-favorite-font
@@ -55,8 +79,7 @@
       "kitty_mod+home" = "scroll_home";
       "kitty_mod+end" = "scroll_end";
       "kitty_mod+F" = "show_scrollback";
-      "kitty_mod+G" =
-        "launch --type=overlay --stdin-source=@screen_scrollback fzf --no-sort --tac --exact -i";
+      "kitty_mod+G" = "show_scrollback";
       "kitty_mod+W" = "close_window";
       "kitty_mod+]" = "next_window";
       "kitty_mod+[" = "previous_window";
