@@ -120,5 +120,15 @@ rec {
   repeatString = times: string: concatStrings (genList (x: string) times);
   repeatSpaces = times: repeatString times " ";
 
+  terminalPager =
+    {
+      scrollToBottom ? false,
+      file ? null,
+    }:
+    # https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_pager
+    "nvim --cmd 'set eventignore=FileType' -S ${lib.escapeShellArg ./terminal_pager.lua}${lib.optionalString scrollToBottom " +'$'"} ${
+      if isNull file then "-" else "-- " + file
+    }";
+
   unreachable = throw "unreachable";
 }

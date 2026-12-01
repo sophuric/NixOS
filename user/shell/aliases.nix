@@ -1,4 +1,4 @@
-{
+{ config, util, ... }: {
   home.shellAliases = {
     "nixos-update" = "sudo nixos-rebuild switch --flake ~/.nixos";
     cd = "z";
@@ -7,6 +7,7 @@
     lr = "eza --sort modified";
     tree = "ls --tree";
     less = "less --RAW-CONTROL-CHARS";
+    pager = util.terminalPager { file = ""; };
     grep = "grep --color=auto";
     fgrep = "fgrep --color=auto";
     egrep = "egrep --color=auto";

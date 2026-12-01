@@ -57,9 +57,9 @@
         scrollbar_track_hover_opacity = 0.5;
         scrollbar_handle_color = palette.accent.hex;
         scrollbar_track_color = palette.base.hex;
-        scrollback_pager =
-          # https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_pager
-          "nvim --cmd 'set eventignore=FileType' -S ${lib.escapeShellArg ./terminal_pager.lua} +'$' -";
+        scrollback_pager = util.terminalPager {
+          scrollToBottom = true;
+        };
         progress_bar = "top";
         symbol_map =
           # Nerd Fonts
