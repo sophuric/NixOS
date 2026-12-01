@@ -79,7 +79,7 @@
             genFormat =
               x:
               bubble' [
-                (ct "text" "exit")
+                (ct "text" "󱎘 ")
                 (ct "red" x)
               ];
           in
@@ -96,7 +96,7 @@
         cmd_duration = {
           min_time = 2000;
           format = bubble' [
-            (ct "text" "took")
+            (ct "text" "󱎫 ")
             (ct "teal" "$duration")
           ];
         };
@@ -112,7 +112,7 @@
         };
         git_branch = {
           format = bubble' [
-            (ct "text" "branch")
+            (ct "text" "󰘬 ")
             (ct "blue" "$branch")
           ];
           ignore_branches = [
@@ -123,7 +123,7 @@
         };
         git_state = {
           format = bubble' [
-            (ct "text" "git")
+            (ct "text" "󰊢 ")
             (ct "peach" [
               "$state"
               (conditional " $progress_current/$progress_total")
@@ -138,7 +138,7 @@
           am_or_rebase = "AM/rebasing";
         };
         nix_shell = {
-          format = bubble1' "teal" "nix";
+          format = bubble1' "teal" "󱄅 ";
         };
         jobs = {
           symbol_threshold = 1;
