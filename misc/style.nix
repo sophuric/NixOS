@@ -1,21 +1,9 @@
 { lib, util, ... }:
 let
   inherit (lib)
-    concatLists
-    zipAttrsWith
-    isAttrs
     isList
-    isFunction
-    isString
-    isBool
-    length
-    stringLength
-    seq
-    trace
-    replaceStrings
-    elemAt
-    genList
-    filter
+    concatStringsSep
+    flatten
     ;
   inherit (util) repeatSpaces;
 in
@@ -31,7 +19,71 @@ rec {
     in
     colors // { accent = colors.${config.catppuccin.accent}; };
 
-  getTerminalColor = null;
+  toRGB =
+    {
+      r,
+      g,
+      b,
+    }:
+    "rgb(${toString r}, ${toString g}, ${toString b})";
+  toHSL =
+    {
+      h,
+      s,
+      l,
+    }:
+    "hsl(${toString h}deg, ${toString (s * 100)}%, ${toString (l * 100)}%)";
+
+  getColorRGB = config: color: (getPalette config).${color}.rgb;
+
+  terminalColors =
+    let
+      uniqueEndColor = {
+        # unique value so we can nest applyTerminalColor expressions
+        _end_color = "<END_COLOR>";
+      };
+    in
+    rec {
+      escapeCode = numbers: "[${concatStringsSep ";" (map toString numbers)}m";
+
+      applyColor =
+        config: fg: bg: text:
+        let
+          c =
+            color: number:
+            if isNull color then
+              [ ]
+            else
+              let
+                rgb = (getColorRGB config color);
+              in
+              [
+                number
+                2
+                rgb.r
+                rgb.g
+                rgb.b
+              ];
+          colorText = escapeCode (flatten [
+            0
+            (c fg 38)
+            (c bg 48)
+          ]);
+        in
+        [
+          colorText
+          (flattenStringsWith (x: if x == uniqueEndColor then colorText else x) text)
+          uniqueEndColor
+        ];
+
+      flattenStrings = flattenStringsWith (x: if x == uniqueEndColor then escapeCode [ 0 ] else x);
+    };
+
+  flattenStrings = x: if isList x then util.recursiveApplyRoot lib.concatStrings x else x;
+
+  flattenStringsWith =
+    mapFunc: x:
+    if isList x then util.recursiveApplyRoot (x: lib.concatStrings (map mapFunc x)) x else mapFunc x;
 
   paddedText = text: paddingLeft: paddingRight: {
     inherit text;
@@ -41,7 +93,7 @@ rec {
 
   getTextStyling =
     settings@{
-      applyColor ? getTerminalColor, # function to apply
+      applyColor, # function to apply
       left ? paddedText "" 0 1,
       leftColor ? null, # color on the left side
       leftFlipColor ? false, # true if foreground colour on the left side
@@ -56,15 +108,18 @@ rec {
     # ""
     # ""
     let
+      applyColor' =
+        fg: bg: text:
+        if isNull text then [ ] else applyColor fg bg text;
       applyColorFlip =
         flip: fg: bg:
-        applyColor (if flip then bg else fg) (if flip then fg else bg);
-      applyColorBoth = c: applyColor c c;
-      padText =
-        leftColor: rightColor: paddingLeft: paddingRight: text:
-        applyColorBoth leftColor (repeatSpaces paddingLeft)
-        + text
-        + applyColorBoth rightColor (repeatSpaces paddingRight);
+        applyColor' (if flip then bg else fg) (if flip then fg else bg);
+      applyColorBoth = c: applyColor' c c;
+      padText = leftColor: rightColor: paddingLeft: paddingRight: text: [
+        (applyColorBoth leftColor (repeatSpaces paddingLeft))
+        text
+        (applyColorBoth rightColor (repeatSpaces paddingRight))
+      ];
     in
     rec {
       inherit settings;
@@ -87,18 +142,17 @@ rec {
         leftColor:
         padText leftColor rightColor right.paddingLeft right.paddingRight (getRightNoPadding leftColor);
 
-      bubble =
-        texts:
-        getLeft (lib.head texts).color
-        + lib.concatStrings (
-          util.mapIndices (
-            index: value:
-            # divider with the previous color
+      bubble = texts: [
+        (getLeft (lib.head texts).color)
+        (util.mapIndices (
+          index: value:
+          # divider with the previous color
+          [
             (lib.optionalString (index > 0) (getDivider (lib.elemAt texts (index - 1)).color value.color))
-            + applyColor "base" value.color value.text
-          ) texts
-        )
-        + getRight (lib.last texts).color;
+            (applyColor' "base" value.color value.text)
+          ]) texts)
+        (getRight (lib.last texts).color)
+      ];
 
       bubble1 = color: text: bubble [ (ct color text) ];
       ct = color: text: {

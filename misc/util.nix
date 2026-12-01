@@ -90,21 +90,6 @@ rec {
 
   escapeCss = x: ''"${lib.strings.escape [ ''"'' "\n" ] x}"'';
 
-  toRGB =
-    {
-      r,
-      g,
-      b,
-    }:
-    "rgb(${toString r}, ${toString g}, ${toString b})";
-  toHSL =
-    {
-      h,
-      s,
-      l,
-    }:
-    "hsl(${toString h}deg, ${toString (s * 100)}%, ${toString (l * 100)}%)";
-
   listIndices =
     list:
     genList (index: {
@@ -126,9 +111,13 @@ rec {
     mapFunc: n: list:
     map mapFunc (groupEvery n list);
 
-  # recursively flatten using the mapFunc
-  flatMap = mapFunc: list: map (x: if isList x then mapFunc (flatMap mapFunc x) else x) list;
-  flatMapRoot = mapFunc: list: mapFunc (flatMap mapFunc list);
+  # recursively apply mapFunc
+  recursiveApply =
+    applyFunc: list: map (x: if isList x then applyFunc (recursiveApply applyFunc x) else x) list;
+  recursiveApplyRoot = applyFunc: list: applyFunc (recursiveApply applyFunc list);
+
+  recursiveMap = mapFunc: list: recursiveApply (map mapFunc) list;
+  recursiveMapRoot = mapFunc: list: map mapFunc (recursiveMap mapFunc list);
 
   repeatString = times: string: concatStrings (genList (x: string) times);
   repeatSpaces = times: repeatString times " ";

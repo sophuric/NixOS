@@ -14,12 +14,14 @@
     ];
     settings =
       let
+        inherit (style) flattenStrings;
+
         color =
           fg: bg: text:
           let
             opt = str: format: if isNull str || lib.stringLength str == 0 then "" else format;
           in
-          "[${flatten text}](${opt fg "fg:${fg}"} ${opt bg "bg:${bg}"})";
+          "[${flattenStrings text}](${opt fg "fg:${fg}"} ${opt bg "bg:${bg}"})";
 
         inherit (style.getTextStyling { applyColor = color; })
           ct
@@ -28,6 +30,9 @@
           getDividerNoPadding
           ;
 
+        bubble' = texts: flattenStrings (bubble texts);
+        bubble1' = color: text: flattenStrings (bubble1 color text);
+
         conditional = x: [
           "("
           x
@@ -35,10 +40,9 @@
         ];
         variable = x: conditional "\$${x}";
         module = x: conditional "\$${x} ";
-        flatten = x: if lib.isList x then util.flatMapRoot lib.concatStrings x else x;
       in
       {
-        format = flatten [
+        format = flattenStrings [
           "\n"
           (conditional [
             # Show info about the previously ran command
@@ -64,7 +68,7 @@
       // lib.mapAttrs (_: x: { disabled = false; } // x) {
         status =
           let
-            status_format = flatten [
+            status_format = flattenStrings [
               (variable "status")
               (conditional [
                 " SIG"
@@ -72,39 +76,42 @@
                 "?"
               ])
             ];
+            genFormat =
+              x:
+              bubble' [
+                (ct "text" "exit")
+                (ct "red" x)
+              ];
           in
-          rec {
+          {
             recognize_signal_code = true;
             map_symbol = true;
             pipestatus = true;
-            pipestatus_format = bubble [
-              (ct "text" "exit")
-              (ct "red" "$pipestatus")
-            ];
-            format = lib.replaceStrings [ "$pipestatus" ] [ status_format ] pipestatus_format;
+            pipestatus_format = genFormat "$pipestatus";
+            format = genFormat status_format;
             pipestatus_segment_format = status_format;
             pipestatus_separator =
               " " + getDividerNoPadding "red" "text" + getDividerNoPadding "text" "red" + " ";
           };
         cmd_duration = {
           min_time = 2000;
-          format = bubble [
+          format = bubble' [
             (ct "text" "took")
             (ct "teal" "$duration")
           ];
         };
         username = {
-          format = bubble1 "pink" "$user";
+          format = bubble1' "pink" "$user";
           show_always = true;
         };
         directory = {
           truncation_length = 6;
           truncate_to_repo = true;
-          format = bubble1 "mauve" "$path";
+          format = bubble1' "mauve" "$path";
           truncation_symbol = "…/";
         };
         git_branch = {
-          format = bubble [
+          format = bubble' [
             (ct "text" "branch")
             (ct "blue" "$branch")
           ];
@@ -115,7 +122,7 @@
           ];
         };
         git_state = {
-          format = bubble [
+          format = bubble' [
             (ct "text" "git")
             (ct "peach" [
               "$state"
@@ -131,18 +138,18 @@
           am_or_rebase = "AM/rebasing";
         };
         nix_shell = {
-          format = bubble1 "teal" "nix";
+          format = bubble1' "teal" "nix";
         };
         jobs = {
           symbol_threshold = 1;
           number_threshold = 1;
-          format = bubble [
+          format = bubble' [
             (ct "text" "jobs")
             (ct "yellow" "$number")
           ];
         };
         sudo = {
-          format = bubble1 "red" "sudo";
+          format = bubble1' "red" "sudo";
         };
       };
   };
