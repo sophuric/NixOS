@@ -95,12 +95,12 @@
             # see sudo(8)
             "\n "
             (bubble [
-              (ct "text" "run as")
+              (ct "text" "  run as")
               (ct "red" "%U")
             ])
             " "
             (bubble [
-              (ct "text" "enter password for")
+              (ct "text" "  password for")
               (ct "accent" "%p")
             ])
             (color "text" null "  ")
