@@ -1,4 +1,3 @@
-# vim: fixeol eol expandtab tabstop=2 shiftwidth=2
 {
   programs.nixvim.plugins.visual-whitespace = {
     enable = true;

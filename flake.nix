@@ -1,4 +1,3 @@
-# vim: fixeol eol expandtab tabstop=2 shiftwidth=2
 {
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";

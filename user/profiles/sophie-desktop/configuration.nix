@@ -1,4 +1,3 @@
-# vim: fixeol eol expandtab tabstop=2 shiftwidth=2
 { inputs, ... }:
 {
   imports = map (x: inputs.self + /user/${x}) (
