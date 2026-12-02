@@ -2,16 +2,16 @@
   config,
   pkgs,
   util,
+  lib,
   ...
 }:
 {
-  allowUnfreePackages = [
+  nixpkgs.config.allowlistedLicenses = with lib.licenses; [
+    nvidiaCuda
+    nvidiaCudaRedist
+  ];
+  nixpkgs.config.allowUnfreePackages = [
     "nvidia-x11"
-    (
-      pkg:
-      builtins.all (license: license.free) (util.ensureList pkg.meta.license)
-      || pkgs._cuda.lib.allowUnfreeCudaPredicate pkg
-    )
   ];
   services.xserver.videoDrivers = [ "nvidia" ];
   boot.blacklistedKernelModules = [

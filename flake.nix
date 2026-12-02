@@ -62,7 +62,7 @@
       inherit args; # debugging
       nixosConfigurations = lib.attrsets.genAttrs configurationNames (
         configurationName:
-        (nixpkgs.lib.nixosSystem {
+        nixpkgs.lib.nixosSystem {
           specialArgs = args;
           modules = [
             ./system/profiles/${configurationName}/configuration.nix
@@ -81,7 +81,7 @@
               };
             }
           ];
-        })
+        }
       );
     };
 }

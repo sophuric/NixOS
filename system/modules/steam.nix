@@ -6,7 +6,7 @@
     localNetworkGameTransfers.openFirewall = true;
   };
 
-  allowUnfreePackages = [
+  nixpkgs.config.allowUnfreePackages = [
     "steam"
     "steam-original"
     "steam-unwrapped"

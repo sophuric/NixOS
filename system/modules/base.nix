@@ -1,8 +1,6 @@
 {
   inputs,
-  config,
   pkgs,
-  lib,
   ...
 }:
 {
@@ -11,25 +9,9 @@
     ./catppuccin.nix
   ];
 
-  options = {
-    allowUnfreePackages = lib.mkOption {
-      type = lib.types.listOf lib.types.anything;
-      default = [ ];
-      description = "List of package names as a string, or predicates that accept a package name as a string";
-      # This allows mkMerge to work with this
-    };
-  };
-
   config = {
     networking.firewall.enable = true;
     networking.firewall.allowedTCPPorts = [ 8080 ];
-
-    nixpkgs.config.allowUnfreePredicate = (
-      pkg:
-      builtins.any (
-        x: (if builtins.isFunction x then (x pkg) else (x == (lib.getName pkg)))
-      ) config.allowUnfreePackages
-    );
 
     boot.blacklistedKernelModules = [ "pcspkr" ];
 

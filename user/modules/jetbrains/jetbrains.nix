@@ -40,7 +40,7 @@ let
   ];
 in
 {
-  home.packages = builtins.map (
+  home.packages = map (
     ide:
     (pkgs.jetbrains.plugins.addPlugins ide.package (
       lib.attrValues (
@@ -54,7 +54,7 @@ in
       let
         dir = getDataDirName ide.package;
       in
-      builtins.map (x: { "${dir}/options/${x}".source = ./${x}; }) [
+      map (x: { "${dir}/options/${x}".source = ./${x}; }) [
         "colors.scheme.xml"
         "editor-font.xml"
         "ide.general.xml"
@@ -65,7 +65,8 @@ in
       ]
     ) ides
   );
-  allowUnfreePackages =
-    (builtins.map (x: x.pname) unfree-ides)
-    ++ (builtins.map (x: x.pname + "-with-plugins") unfree-ides);
+  nixpkgs.config.allowUnfreePackages = lib.concatMap (x: [
+    x.pname
+    "${x.pname}-with-plugins"
+  ]) unfree-ides;
 }
