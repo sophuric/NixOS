@@ -10,7 +10,7 @@
     inputs.nur.modules.homeManager.default
     inputs.catppuccin.homeModules.catppuccin
     ./modules/neovim/neovim.nix
-    ./shell/shell.nix
+    ./modules/shell/shell.nix
   ];
 
   options = {
