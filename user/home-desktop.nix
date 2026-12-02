@@ -99,7 +99,8 @@ args@{
 
     sessionVariables = {
       NIXOS_OZONE_WL = "1";
-      SUDO_ASKPASS = "ksshaskpass";
+      SSH_ASKPASS_REQUIRE = "prefer";
+      SSH_ASKPASS = "ksshaskpass";
     };
 
     pointerCursor = {
