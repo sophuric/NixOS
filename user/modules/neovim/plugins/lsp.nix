@@ -15,6 +15,7 @@
         cargo
         clippy
         rustfmt
+        scalafmt
       ];
     plugins.lspconfig.enable = true;
     lsp = {
@@ -32,6 +33,7 @@
             };
           };
         };
+        metals.enable = true;
       };
       keymaps =
         map
