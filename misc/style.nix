@@ -5,7 +5,7 @@ let
     concatStringsSep
     flatten
     ;
-  inherit (util) repeatSpaces;
+  inherit (util) repeatSpaces isByte padStart;
 in
 rec {
   # https://github.com/catppuccin/nix/blob/06f0ea19/modules/home-manager/fzf.nix#L8
@@ -33,8 +33,23 @@ rec {
       l,
     }:
     "hsl(${toString h}deg, ${toString (s * 100)}%, ${toString (l * 100)}%)";
+  toHexNoHash =
+    {
+      r,
+      g,
+      b,
+    }:
+    let
+      byte =
+        x:
+        assert isByte x;
+        padStart "0" 2 (lib.toHexString x);
+    in
+    byte r + byte g + byte b;
+  toHex = color: "#${toHexNoHash color}";
 
   getColorRGB = config: color: (getPalette config).${color}.rgb;
+  getColorHex = config: color: toHex (getColorRGB config color); # if we want to change getColorRGB
 
   terminalColors =
     let

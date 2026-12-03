@@ -5,6 +5,8 @@ let
     zipAttrsWith
     isAttrs
     isList
+    isInt
+    isString
     length
     stringLength
     seq
@@ -129,6 +131,22 @@ rec {
     "nvim --cmd 'set eventignore=FileType' -S ${lib.escapeShellArg ./terminal_pager.lua}${lib.optionalString scrollToBottom " +'$'"} ${
       if isNull file then "-" else "-- " + file
     }";
+
+  isInt0Greater = x: isInt x && x >= 0;
+  isInt1Greater = x: isInt x && x >= 1;
+  isByte = x: isInt x && x >= 0 && x <= 255;
+  isChar = x: isString x && stringLength x == 1;
+
+  padCharacters =
+    char: number: str:
+    assert isChar char;
+    repeatString (lib.max 0 (number - stringLength str)) char;
+  padStart =
+    char: number: str:
+    padCharacters char number str + str;
+  padEnd =
+    char: number: str:
+    str + padCharacters char number str;
 
   unreachable = throw "unreachable";
 }
