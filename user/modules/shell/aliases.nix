@@ -6,7 +6,7 @@
     ls = "eza";
     lr = "eza --sort modified";
     tree = "ls --tree";
-    less = "less --RAW-CONTROL-CHARS";
+    less = "less --RAW-CONTROL-CHARS --quit-on-intr";
     pager = util.terminalPager { file = ""; };
     grep = "grep --color=auto";
     fgrep = "fgrep --color=auto";
