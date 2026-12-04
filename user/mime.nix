@@ -18,7 +18,7 @@
     defaultApplications = {
       "application/json" = [ "nvim.desktop" ];
       "application/x-shellscript" = [ "nvim.desktop" ];
-      "inode/directory" = [ "nemo.desktop" ];
+      "inode/directory" = [ "kitty.desktop" ];
     };
   };
 }
