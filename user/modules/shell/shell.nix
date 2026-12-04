@@ -11,7 +11,7 @@
     ./aliases.nix
     ./programs.nix
     ./starship.nix
-	./git.nix
+    ./git.nix
   ];
 
   catppuccin = (
@@ -61,7 +61,7 @@
     zsh = {
       enable = true;
       enableCompletion = true;
-      autosuggestion.enable = true;
+      autosuggestion.enable = false;
       oh-my-zsh = {
         enable = true;
         plugins = [ "git" ];
