@@ -73,6 +73,13 @@
       "flakes"
     ];
 
+    nix.optimise.automatic = true;
+    nix.gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
+
     boot.tmp = {
       useZram = false;
       useTmpfs = false;
