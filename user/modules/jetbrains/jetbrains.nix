@@ -22,6 +22,7 @@ let
       package = idea;
       plugins = [
         "com.demonwav.minecraft-dev"
+        "org.intellij.scala"
       ];
     }
     # {
