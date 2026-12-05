@@ -35,5 +35,6 @@
     mpvlive = "mpv --profile=low-latency --cache=no --untimed";
     mpva = "mpv --no-video";
     cat = "bat";
+    n = "nix-shell -p";
   };
 }
