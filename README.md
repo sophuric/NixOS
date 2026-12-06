@@ -4,7 +4,7 @@
 
 <h3 align="center">
 
-[niri](https://github.com/YaLTeR/niri) with [Catppuccin](https://github.com/catppuccin)
+[niri](https://github.com/niri-wm/niri) with [Catppuccin](https://github.com/catppuccin)
 
 </h3>
 
@@ -15,7 +15,7 @@
 
 ### Program List:
 #### Desktop environment
-- [niri](https://github.com/YaLTeR/niri "Compositor")
+- [niri](https://github.com/niri-wm/niri "Compositor")
 - [Waybar](https://github.com/Alexays/Waybar "Bar")
 - [fuzzel](https://codeberg.org/dnkl/fuzzel "Application Launcher")
 - [mako](https://github.com/emersion/mako "Notification Daemon")
