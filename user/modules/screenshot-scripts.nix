@@ -50,7 +50,6 @@
       name = "notify-copy-temp-file";
       # Copies a file's content to clipboard, notifies the user that it was copied, and opens it in nvim if the notification is clicked
       runtimeInputs = with pkgs; [
-        neovim
         libnotify
         wl-clipboard
         kitty
@@ -67,7 +66,6 @@
       # Scans the latest screenshot for barcodes with ZBar
       runtimeInputs = with pkgs; [
         zbar
-        neovim
         libnotify
         wl-clipboard
         kitty
@@ -89,7 +87,6 @@
       # Scans text in the latest screenshot with Tesseract
       runtimeInputs = with pkgs; [
         tesseract
-        neovim
         libnotify
         wl-clipboard
         kitty
