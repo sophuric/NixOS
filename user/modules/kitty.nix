@@ -1,21 +1,21 @@
 {
-  self,
   config,
   util,
   style,
-  pkgs,
-  lib,
   ...
 }:
 {
   catppuccin.kitty.enable = true;
   programs.kitty = {
     enable = true;
+    font.name = builtins.head config.fonts.fontconfig.defaultFonts.monospace;
+    font.size = 12;
     settings =
       let
         palette = style.getPalette config;
       in
       {
+        modify_font = "cell_height 2px";
         kitty_mod = "ctrl+shift";
         clear_all_shortcuts = true;
         confirm_os_window_close = 1;

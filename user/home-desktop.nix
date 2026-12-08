@@ -20,6 +20,8 @@ args@{
 
   fonts.fontconfig = {
     enable = true;
+    hinting = "none";
+    subpixelRendering = "none"; # some monitors are oriented differently
     defaultFonts = {
       serif = [ "Liberation Serif" ];
       sansSerif = [ "Ubuntu Sans" ];
