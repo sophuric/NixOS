@@ -106,9 +106,17 @@ layout {
 		proportion 0.33333
 		proportion 0.5
 		proportion 0.66667
+		proportion 1.0
 	}
 
 	default-column-width { proportion 0.5; }
+
+	preset-window-heights {
+		proportion 0.33333
+		proportion 0.5
+		proportion 0.66667
+		proportion 1.0
+	}
 
 	default-column-display "normal"
 
@@ -519,15 +527,16 @@ binds {
 	Mod+Comma  { consume-window-into-column; }
 	Mod+Period { expel-window-from-column; }
 
-	Mod+E { switch-preset-column-width; }
-	Mod+Shift+E { switch-preset-window-height; }
-	Mod+Ctrl+E { reset-window-height; }
-	Mod+F { maximize-column; }
+	Mod+W { switch-preset-column-width; }
+	Mod+E { switch-preset-window-height; }
+	Mod+Shift+W { maximize-column; }
+	Mod+Shift+E { reset-window-height; }
+
+	Mod+Ctrl+W { expand-column-to-available-width; }
+	Mod+F { expand-column-to-available-width; }
 
 	Mod+Shift+F { fullscreen-window; }
-	Mod+Ctrl+Shift+F { toggle-windowed-fullscreen; }
-
-	Mod+Ctrl+F { expand-column-to-available-width; }
+	Mod+Shift+Ctrl+F { toggle-windowed-fullscreen; }
 
 	Mod+C repeat=false { toggle-overview; }
 
