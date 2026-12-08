@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   inputs,
   ...
 }:
@@ -35,22 +34,6 @@
         };
         metals.enable = true;
       };
-      keymaps =
-        map
-          (x: {
-            key = x.name;
-            lspBufAction = x.value;
-          })
-          (
-            lib.attrsets.attrsToList {
-              "gd" = "definition";
-              "gD" = "references";
-              "gt" = "type_definition";
-              "gi" = "implementation";
-              "K" = "hover";
-              "<C-K><C-D>" = "format";
-            }
-          );
     };
   };
 }
