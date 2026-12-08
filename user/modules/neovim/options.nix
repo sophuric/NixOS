@@ -9,6 +9,8 @@
     tabstop = 4;
     softtabstop = 4;
 
+    termguicolors = true;
+
     wildmenu = true;
 
     mouse = "a";
