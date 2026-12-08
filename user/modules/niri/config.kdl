@@ -474,11 +474,6 @@ binds {
 	Mod+Shift+Ctrl+Down  { move-window-to-workspace-down; }
 	Mod+Shift+Ctrl+Up    { move-window-to-workspace-up; }
 
-	Mod+Shift+Left       { focus-monitor-previous; }
-	Mod+Shift+Right      { focus-monitor-next; }
-	Mod+Shift+Ctrl+Left  { move-window-to-monitor-previous; }
-	Mod+Shift+Ctrl+Right { move-window-to-monitor-next; }
-
 	Mod+Shift+Ctrl+Page_Down { move-workspace-down; }
 	Mod+Shift+Ctrl+Page_Up   { move-workspace-up; }
 
@@ -515,8 +510,6 @@ binds {
 	Mod+Ctrl+7 { move-window-to-workspace 7; }
 	Mod+Ctrl+8 { move-window-to-workspace 8; }
 	Mod+Ctrl+9 { move-window-to-workspace 9; }
-
-	Mod+Tab { focus-workspace-previous; }
 
 	Mod+BracketLeft  { consume-or-expel-window-left; }
 	Mod+BracketRight { consume-or-expel-window-right; }
