@@ -98,9 +98,14 @@ args@{
       ++ config.xdg.portal.extraPortals;
 
     sessionVariables = {
-      NIXOS_OZONE_WL = "1";
       SSH_ASKPASS_REQUIRE = "prefer";
       SSH_ASKPASS = "ksshaskpass";
+
+      NIXOS_OZONE_WL = "1";
+      SDL_VIDEODRIVER = "wayland,x11";
+      MOZ_ENABLE_WAYLAND = "1";
+      ELECTRON_OZONE_PLATFORM_HINT = "auto";
+      _JAVA_AWT_WM_NONREPARENTING = "1";
     };
 
     pointerCursor = {
