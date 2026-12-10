@@ -529,8 +529,8 @@ binds {
 
 	Mod+W { switch-preset-column-width; }
 	Mod+E { switch-preset-window-height; }
-	Mod+Shift+W { maximize-column; }
-	Mod+Shift+E { reset-window-height; }
+	Mod+Shift+W { switch-preset-column-width-back; }
+	Mod+Shift+E { switch-preset-window-height-back; }
 
 	Mod+Ctrl+W { expand-column-to-available-width; }
 	Mod+F { expand-column-to-available-width; }
