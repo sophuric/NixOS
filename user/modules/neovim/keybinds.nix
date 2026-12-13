@@ -89,6 +89,7 @@
         };
 
         "gra" = lspBuf "code_action";
+        "<A-Enter>" = lspBuf "code_action";
         "gz" = lspBuf "code_action";
 
         "grx" = func "vim.lsp.codelens.runs()";
