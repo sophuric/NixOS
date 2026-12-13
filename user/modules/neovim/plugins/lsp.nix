@@ -32,7 +32,14 @@
             };
           };
         };
-        metals.enable = true;
+        metals = {
+          enable = true;
+          config = {
+            init_options = {
+              statusBarProvider = "off";
+            };
+          };
+        };
       };
     };
   };
