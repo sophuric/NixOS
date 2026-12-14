@@ -633,6 +633,19 @@ in
                   "@factoriomods"
                 ];
               };
+              docs-rs = {
+                name = "Docs.rs";
+                urls = [
+                  {
+                    template = "https://docs.rs/releases/search?query={searchTerms}";
+                  }
+                ];
+                iconMapObj."16" = "https://docs.rs/favicon.ico";
+                definedAliases = [
+                  "@rs"
+                  "@docs-rs"
+                ];
+              };
             };
           force = true;
         };
