@@ -107,8 +107,21 @@
         directory = {
           truncation_length = 6;
           truncate_to_repo = true;
-          format = bubble1' "mauve" "$path";
+          format = bubble1' "mauve" [
+            "$path"
+            (conditional " $read_only")
+          ];
           truncation_symbol = "…/";
+          read_only = "󰌾 ";
+          repo_root_style = "foo";
+          repo_root_format = bubble' [
+            (ct "text" "󰊢 ")
+            (ct "mauve" [
+              "$repo_root"
+              "$path"
+              (conditional " $read_only")
+            ])
+          ];
         };
         git_branch = {
           format = bubble' [
