@@ -40,6 +40,7 @@
             };
           };
         };
+        wgsl_analyzer.enable = true;
       };
     };
   };
