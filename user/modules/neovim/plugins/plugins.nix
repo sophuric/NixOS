@@ -11,6 +11,7 @@
     ./tiny-inline-diagnostic.nix
     ./cmp.nix
     ./lsp.nix
+    ./treesitter.nix
   ];
   programs.nixvim.plugins =
     lib.genAttrs
