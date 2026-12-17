@@ -41,6 +41,7 @@
           };
         };
         wgsl_analyzer.enable = true;
+        taplo.enable = true;
       };
     };
   };
